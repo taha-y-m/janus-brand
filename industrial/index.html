@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Janus — Industrial</title>
+  <meta name="description" content="Janus is a calendar app that replans your day when it breaks. A brand presentation, industrial direction.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/logo/app-icon.png">
+  <script>
+    /* Set the colour mode before first paint to avoid a flash. */
+    (function () {
+      var d = document.documentElement, t = null;
+      d.className = d.className.replace('no-js', 'js');
+      try { t = localStorage.getItem('janus-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="home" href="../">Janus <span aria-hidden="true">/</span> Industrial</a>
+
+  <!-- Colour mode toggle, segmented like the one in the Janus app -->
+  <div class="theme-toggle" role="group" aria-label="Colour mode">
+    <button type="button" class="theme-toggle__btn" data-set-theme="light" aria-label="Light mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+    </button>
+    <button type="button" class="theme-toggle__btn" data-set-theme="dark" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+
+  <!-- Progress indicator -->
+  <nav class="progress" aria-label="Sections">
+    <p class="progress__count" aria-hidden="true"><span data-count>01</span> / 09</p>
+    <ol>
+      <li><a href="#cover" aria-label="1. Cover"></a></li>
+      <li><a href="#problem" aria-label="2. The problem"></a></li>
+      <li><a href="#god" aria-label="3. The god"></a></li>
+      <li><a href="#name" aria-label="4. Why the name"></a></li>
+      <li><a href="#logo" aria-label="5. Logo"></a></li>
+      <li><a href="#type" aria-label="6. Type and colour"></a></li>
+      <li><a href="#app" aria-label="7. The app"></a></li>
+      <li><a href="#world" aria-label="8. In the world"></a></li>
+      <li><a href="#close" aria-label="9. Close"></a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- 1 · Cover: the symbol on deep concrete, lit by a strip light -->
+    <section id="cover" class="section cover concrete concrete--deep" aria-label="Cover">
+      <div class="strip" aria-hidden="true"></div>
+      <div class="sweep" aria-hidden="true"></div>
+      <div class="cover__brand">
+        <div class="faces faces--cover" role="img" aria-label="Janus symbol">
+          <div class="face face--l" aria-hidden="true">
+            <span class="swap">
+              <img class="on-light" src="../assets/logo/symbol-black.svg" alt="" width="400" height="348">
+              <img class="on-dark" src="../assets/logo/symbol-white.svg" alt="" width="400" height="348">
+            </span>
+          </div>
+          <div class="face face--r" aria-hidden="true">
+            <span class="swap">
+              <img class="on-light" src="../assets/logo/symbol-black.svg" alt="" width="400" height="348">
+              <img class="on-dark" src="../assets/logo/symbol-white.svg" alt="" width="400" height="348">
+            </span>
+          </div>
+        </div>
+        <h1 class="cover__wordmark">
+          <span class="swap">
+            <img class="on-light" src="../assets/logo/wordmark-black.png" alt="Janus" width="1842" height="338">
+            <img class="on-dark" src="../assets/logo/wordmark-white.png" alt="Janus" width="1842" height="338">
+          </span>
+        </h1>
+        <p class="cover__tag reveal" data-reveal="wipe">A calendar that replans your day when it breaks.</p>
+      </div>
+      <figure class="cover__door reveal" data-reveal="wipe">
+        <img src="../assets/photos/doorway-cover.jpg" alt="Two classical stone doorways side by side in warm light" width="895" height="1120" fetchpriority="high">
+      </figure>
+    </section>
+
+    <!-- 2 · Problem -->
+    <section id="problem" class="section problem concrete" aria-labelledby="problem-title">
+      <div class="problem__text">
+        <p class="eyebrow reveal" data-reveal="slide">02 — The problem</p>
+        <h2 id="problem-title" class="display reveal" data-reveal="wipe">Your day breaks.<br><span class="muted">The plan has to rebuild.</span></h2>
+        <p class="lede reveal" data-reveal="wipe">A meeting runs over. Something new lands at two. Most calendars leave you to drag every block by hand. Janus proposes a new plan for the rest of the day, and you decide.</p>
+      </div>
+      <div class="stand reveal" data-reveal="plate">
+        <div class="phone">
+          <span class="swap">
+            <img class="on-light" src="../assets/screens/light/day-view.png" alt="Janus Day view: a day of tasks laid out on a timeline" width="341" height="775" loading="lazy" decoding="async">
+            <img class="on-dark" src="../assets/screens/dark/day-view.png" alt="Janus Day view: a day of tasks laid out on a timeline" width="335" height="766" loading="lazy" decoding="async">
+          </span>
+        </div>
+        <div class="ledge steel" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 3 · The god -->
+    <section id="god" class="section god concrete" aria-labelledby="god-title">
+      <img class="god__bg" src="../assets/photos/portals.png" alt="" width="1122" height="1402" loading="lazy" decoding="async">
+      <div class="god__text">
+        <p class="eyebrow reveal" data-reveal="slide">03 — The god</p>
+        <h2 id="god-title" class="display reveal" data-reveal="wipe">Janus</h2>
+        <p class="lede reveal" data-reveal="wipe">Roman god of doorways, of beginnings and endings. He is shown with two faces: one looking back, one looking forward.</p>
+      </div>
+      <figure class="god__coin reveal" data-reveal="plate">
+        <div class="glass">
+          <img src="../assets/photos/coin-concept.jpg" alt="A bronze coin showing the two-faced head of Janus" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="tag steel"><span class="etched">Concept render</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- 4 · Why the name -->
+    <section id="name" class="section name concrete" aria-labelledby="name-title">
+      <p class="eyebrow reveal" data-reveal="slide">04 — Why the name</p>
+      <h2 id="name-title" class="display reveal" data-reveal="wipe">January is named after him.</h2>
+      <div class="name__faces">
+        <p class="name__side name__side--back reveal" data-reveal="slide-r"><span class="plaque-label">Back</span>One face looks back at the plan you had.</p>
+        <div class="name__symbol reveal" data-reveal="wipe">
+          <span class="swap">
+            <img class="on-light" src="../assets/logo/symbol-black.svg" alt="Janus symbol: two faces looking in opposite directions" width="400" height="348" loading="lazy">
+            <img class="on-dark" src="../assets/logo/symbol-white.svg" alt="Janus symbol: two faces looking in opposite directions" width="400" height="348" loading="lazy">
+          </span>
+        </div>
+        <p class="name__side name__side--fwd reveal" data-reveal="slide"><span class="plaque-label">Forward</span>One face looks forward to the plan rebuilt.</p>
+      </div>
+      <p class="lede name__close reveal" data-reveal="wipe">That is what the app does.</p>
+    </section>
+
+    <!-- 5 · Logo: mark on a brushed steel plaque, mounted on concrete -->
+    <section id="logo" class="section logo concrete" aria-labelledby="logo-title">
+      <header class="section__head">
+        <p class="eyebrow reveal" data-reveal="slide">05 — Logo</p>
+        <h2 id="logo-title" class="title reveal" data-reveal="wipe">From first sketch to final mark.</h2>
+      </header>
+      <div class="logo__wall">
+        <figure class="plaque steel reveal" data-reveal="plate">
+          <span class="screw screw--tl" aria-hidden="true"></span><span class="screw screw--tr" aria-hidden="true"></span>
+          <span class="screw screw--bl" aria-hidden="true"></span><span class="screw screw--br" aria-hidden="true"></span>
+          <div class="plaque__mark">
+            <div class="faces faces--flap" role="img" aria-label="Final Janus symbol">
+              <div class="face face--l" aria-hidden="true">
+                <span class="swap">
+                  <img class="on-light" src="../assets/logo/symbol-black.svg" alt="" width="400" height="348" loading="lazy">
+                  <img class="on-dark" src="../assets/logo/symbol-white.svg" alt="" width="400" height="348" loading="lazy">
+                </span>
+              </div>
+              <div class="face face--r" aria-hidden="true">
+                <span class="swap">
+                  <img class="on-light" src="../assets/logo/symbol-black.svg" alt="" width="400" height="348" loading="lazy">
+                  <img class="on-dark" src="../assets/logo/symbol-white.svg" alt="" width="400" height="348" loading="lazy">
+                </span>
+              </div>
+            </div>
+            <span class="swap plaque__wordmark">
+              <img class="on-light" src="../assets/logo/wordmark-black.png" alt="Janus wordmark" width="1842" height="338" loading="lazy">
+              <img class="on-dark" src="../assets/logo/wordmark-white.png" alt="Janus wordmark" width="1842" height="338" loading="lazy">
+            </span>
+          </div>
+          <figcaption class="plaque__foot">
+            <span class="etched">Final symbol · Wordmark</span>
+            <button type="button" class="btn btn--small" data-flip>Flip</button>
+          </figcaption>
+        </figure>
+
+        <div class="prints">
+          <figure class="print reveal" data-reveal="plate">
+            <div class="print__img"><img src="../assets/logo/first-version.png" alt="The first version of the Janus logo" width="3585" height="1437" loading="lazy" decoding="async"></div>
+            <figcaption class="plaque-label">First version</figcaption>
+          </figure>
+          <figure class="print reveal" data-reveal="plate">
+            <div class="print__img">
+              <span class="swap">
+                <img class="on-light" src="../assets/logo/stacked-light.png" alt="Stacked lockup: symbol above the Janus wordmark" width="1305" height="1326" loading="lazy">
+                <img class="on-dark" src="../assets/logo/stacked-dark.png" alt="Stacked lockup: symbol above the Janus wordmark" width="1305" height="1326" loading="lazy">
+              </span>
+            </div>
+            <figcaption class="plaque-label">Stacked</figcaption>
+          </figure>
+          <figure class="print reveal" data-reveal="plate">
+            <div class="print__img">
+              <span class="swap">
+                <img class="on-light" src="../assets/logo/horizontal-light.png" alt="Horizontal lockup: symbol beside the Janus wordmark" width="2843" height="1081" loading="lazy">
+                <img class="on-dark" src="../assets/logo/horizontal-dark.png" alt="Horizontal lockup: symbol beside the Janus wordmark" width="2843" height="1081" loading="lazy">
+              </span>
+            </div>
+            <figcaption class="plaque-label">Horizontal</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Type and colour -->
+    <section id="type" class="section type concrete" aria-labelledby="type-title">
+      <header class="section__head">
+        <p class="eyebrow reveal" data-reveal="slide">06 — Type and colour</p>
+        <h2 id="type-title" class="title reveal" data-reveal="wipe">One typeface. Two modes. One warning colour.</h2>
+      </header>
+      <div class="type__grid">
+        <div class="type__specimen reveal" data-reveal="wipe">
+          <p class="type__aa" aria-hidden="true">Aa</p>
+          <p class="plaque-label type__name">Outfit</p>
+          <ul class="type__weights">
+            <li style="font-weight:300"><span class="plaque-label">Light</span>Replan, don't restart.</li>
+            <li style="font-weight:400"><span class="plaque-label">Regular</span>Replan, don't restart.</li>
+            <li style="font-weight:500"><span class="plaque-label">Medium</span>Replan, don't restart.</li>
+            <li style="font-weight:600"><span class="plaque-label">Semibold</span>Replan, don't restart.</li>
+          </ul>
+        </div>
+        <ul class="tiles reveal" data-reveal="plate" aria-label="Colour palette">
+          <li class="tile"><span class="tile__chip" style="background:#F5F5F7"></span><span class="plaque-label">Light background</span><code>#F5F5F7</code></li>
+          <li class="tile"><span class="tile__chip" style="background:#000000"></span><span class="plaque-label">Dark background, light text</span><code>#000000</code></li>
+          <li class="tile"><span class="tile__chip" style="background:#1C1C1E"></span><span class="plaque-label">Ink</span><code>#1C1C1E</code></li>
+          <li class="tile"><span class="tile__chip" style="background:#2C2C2E"></span><span class="plaque-label">Surface, dark</span><code>#2C2C2E</code></li>
+          <li class="tile"><span class="tile__chip" style="background:#EBEBEF"></span><span class="plaque-label">Surface, light</span><code>#EBEBEF</code></li>
+          <li class="tile"><span class="tile__chip" style="background:#FFFFFF"></span><span class="plaque-label">Card, light</span><code>#FFFFFF</code></li>
+          <li class="tile tile--amber"><span class="tile__chip" style="background:var(--amber)"></span><span class="plaque-label">Amber — warnings only</span><code>#FF9F0A</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7 · The app: real screens on a steel counter -->
+    <section id="app" class="section app concrete" aria-labelledby="app-title">
+      <div class="app__text">
+        <p class="eyebrow reveal" data-reveal="slide">07 — The app</p>
+        <h2 id="app-title" class="title reveal" data-reveal="wipe">Shrink first, then move.<br><span class="muted">Fixed never moves.</span></h2>
+        <p class="lede reveal" data-reveal="wipe">Add a task and Janus proposes a plan. Shrinkable tasks give up time first. Flexible tasks move. Fixed tasks stay where they are. You accept, reject or pick an alternative.</p>
+        <div class="tabs reveal" data-reveal="slide" role="tablist" aria-label="App screens">
+          <button type="button" role="tab" class="tab" id="tab-day" aria-controls="screen" aria-selected="true" data-screen="day-view">Day view</button>
+          <button type="button" role="tab" class="tab" id="tab-add" aria-controls="screen" aria-selected="false" data-screen="add-task" tabindex="-1">Add task</button>
+          <button type="button" role="tab" class="tab" id="tab-plan" aria-controls="screen" aria-selected="false" data-screen="proposed-plan" tabindex="-1">Proposed plan</button>
+          <button type="button" role="tab" class="tab" id="tab-alt" aria-controls="screen" aria-selected="false" data-screen="alternatives" tabindex="-1">Alternatives</button>
+        </div>
+      </div>
+
+      <div class="app__stage">
+        <div class="phone reveal" data-reveal="plate" id="screen" role="tabpanel" aria-labelledby="tab-day">
+          <span class="swap" data-screen-panel="day-view">
+            <img class="on-light" src="../assets/screens/light/day-view.png" alt="Day view screen" width="341" height="775" loading="lazy" decoding="async">
+            <img class="on-dark" src="../assets/screens/dark/day-view.png" alt="Day view screen" width="335" height="766" loading="lazy" decoding="async">
+          </span>
+          <span class="swap" data-screen-panel="add-task" hidden>
+            <img class="on-light" src="../assets/screens/light/add-task.png" alt="Add a task screen: title, status (fixed, flexible or shrinkable) and time" width="1179" height="2556" loading="lazy" decoding="async">
+            <img class="on-dark" src="../assets/screens/dark/add-task.png" alt="Add a task screen: title, status (fixed, flexible or shrinkable) and time" width="1179" height="2556" loading="lazy" decoding="async">
+          </span>
+          <span class="swap" data-screen-panel="proposed-plan" hidden>
+            <img class="on-light" src="../assets/screens/light/proposed-plan.png" alt="Proposed plan screen: the new task and the changes to your day, each to accept or reject" width="1179" height="2556" loading="lazy" decoding="async">
+            <img class="on-dark" src="../assets/screens/dark/proposed-plan.png" alt="Proposed plan screen: the new task and the changes to your day, each to accept or reject" width="1179" height="2556" loading="lazy" decoding="async">
+          </span>
+          <span class="swap" data-screen-panel="alternatives" hidden>
+            <img class="on-light" src="../assets/screens/light/alternatives.png" alt="Alternatives screen: other slots for a rejected change, or skip it today" width="1179" height="2556" loading="lazy" decoding="async">
+            <img class="on-dark" src="../assets/screens/dark/alternatives.png" alt="Alternatives screen: other slots for a rejected change, or skip it today" width="1179" height="2556" loading="lazy" decoding="async">
+          </span>
+        </div>
+        <div class="counter steel" aria-hidden="true"></div>
+      </div>
+
+      <!-- Looping demo built from the tasks shown in the screens -->
+      <figure class="demo reveal" data-reveal="plate" aria-label="Demo: adding a fixed task from 2:00 to 3:00 PM. Report writing shrinks to 1:30–2:00, Admin moves to 3:00–4:00, Gym moves to 4:00–5:00, Team sync stays at 5:30.">
+        <div class="demo__grid" aria-hidden="true">
+          <span class="demo__hour" style="--h:0">1 PM</span>
+          <span class="demo__hour" style="--h:1">2 PM</span>
+          <span class="demo__hour" style="--h:2">3 PM</span>
+          <span class="demo__hour" style="--h:3">4 PM</span>
+          <span class="demo__hour" style="--h:4">5 PM</span>
+          <span class="demo__hour" style="--h:5">6 PM</span>
+
+          <div class="block" data-block="report" style="--start:.5;--len:1">
+            <span class="block__name">Report writing</span><span class="block__time" data-before="1:30–2:30" data-after="1:30–2:00">1:30–2:30</span><span class="block__tag">Shrinkable</span>
+          </div>
+          <div class="block block--new" data-block="new" style="--start:1;--len:1">
+            <span class="block__name">Analyse document</span><span class="block__time">2:00–3:00</span><span class="block__tag">Fixed</span>
+          </div>
+          <div class="block" data-block="admin" style="--start:1.5;--len:1">
+            <span class="block__name">Admin</span><span class="block__time" data-before="2:30–3:30" data-after="3:00–4:00">2:30–3:30</span><span class="block__tag">Flexible</span>
+          </div>
+          <div class="block" data-block="gym" style="--start:2.5;--len:1">
+            <span class="block__name">Gym</span><span class="block__time" data-before="3:30–4:30" data-after="4:00–5:00">3:30–4:30</span><span class="block__tag">Flexible</span>
+          </div>
+          <div class="block block--fixed is-short" data-block="sync" style="--start:4.5;--len:.5">
+            <span class="block__name">Team sync</span><span class="block__time">5:30–6:00</span><span class="block__tag">Fixed</span>
+          </div>
+        </div>
+        <figcaption class="demo__steps" aria-hidden="true">
+          <span data-step="1">New fixed task</span>
+          <span data-step="2">Shrink first</span>
+          <span data-step="3">Then move</span>
+          <span data-step="4">Fixed never moves</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 8 · In the world -->
+    <section id="world" class="section world concrete" aria-labelledby="world-title">
+      <header class="section__head">
+        <p class="eyebrow reveal" data-reveal="slide">08 — In the world</p>
+        <h2 id="world-title" class="title reveal" data-reveal="wipe">Quiet on a desk, loud on a wall.</h2>
+      </header>
+      <div class="world__grid">
+        <figure class="shot only-light reveal" data-reveal="plate">
+          <img src="../assets/mockups/phone-day-view-light.png" alt="Phone on a light surface showing the Janus Day view" width="895" height="1120" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot only-light reveal" data-reveal="plate">
+          <img src="../assets/mockups/phone-hand-light.png" alt="A hand holding a phone showing the Janus proposed plan" width="895" height="1120" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot only-dark reveal" data-reveal="plate">
+          <img src="../assets/mockups/phone-desk-dark.png" alt="Phone on a dark marble desk showing the Janus proposed plan" width="1254" height="1254" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot reveal" data-reveal="plate">
+          <img src="../assets/mockups/poster-concrete.jpg" alt="Janus poster on a concrete wall" width="895" height="1120" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot reveal" data-reveal="plate">
+          <img src="../assets/mockups/poster-stone.jpg" alt="Janus poster on a stone wall" width="895" height="1120" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot reveal" data-reveal="plate">
+          <img src="../assets/mockups/app-icon-scene.jpg" alt="The Janus app icon on a phone home screen" width="1024" height="1024" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 9 · Close -->
+    <section id="close" class="section close concrete concrete--deep" aria-labelledby="close-title">
+      <div class="strip" aria-hidden="true"></div>
+      <div class="close__symbol reveal" data-reveal="wipe">
+        <span class="swap">
+          <img class="on-light" src="../assets/logo/symbol-black.svg" alt="Janus symbol" width="400" height="348" loading="lazy">
+          <img class="on-dark" src="../assets/logo/symbol-white.svg" alt="Janus symbol" width="400" height="348" loading="lazy">
+        </span>
+      </div>
+      <h2 id="close-title" class="display close__line reveal" data-reveal="wipe">Replan, don't restart.</h2>
+      <a class="btn reveal" data-reveal="plate" href="#cover">Back to the start</a>
+    </section>
+
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
